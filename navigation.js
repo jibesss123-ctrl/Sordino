@@ -18,7 +18,6 @@ function filter(genre) {
 
     nav(".playlist_page", "playlist");
 
-    // 3. Scroll to the specific genre section if it's not "songs" (All)
     if (genre !== 'songs') {
         const section = document.getElementById(genre);
         if (section) {

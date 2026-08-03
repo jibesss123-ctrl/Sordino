@@ -215,7 +215,7 @@ h1 {
 }
 
 .theme-btn {
-    color: var(--text2);
+    color: var(--text);
     background: transparent;
     border: none;
     cursor: pointer;
@@ -238,7 +238,6 @@ h1 {
 #login {
     padding: 8px 20px;
     background-color: var(--accent, #0066cc);
-    color: var(--text, #fff);
     border-radius: 20px;
     cursor: pointer;
     font-weight: bold;
@@ -246,6 +245,10 @@ h1 {
     font-size: 18px;
     transition: opacity 0.2s ease;
     user-select: none;
+}
+
+#login span {
+    color: var(--text)
 }
 
 #login:hover {
