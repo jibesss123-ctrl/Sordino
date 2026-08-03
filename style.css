@@ -1,0 +1,707 @@
+:root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --bg4: #222230;
+    --accent: #11a3b0;
+    --accent2: #1ae9fc;
+    --text: #ceccc7;
+    --text2: #bebbb6;
+    --text3: #5a5650;
+    --player: 10vh;
+    --radius: 12px;
+    --opposite: #cfbaba;
+}
+
+* {
+    color: var(--text);
+    background: none;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 1fr var(--player);
+    grid-template-areas: "sidebar main" "nowbar nowbar";
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/*-----------------light mode--------------*/
+
+
+/* Light Mode Variables */
+
+.body.light-mode {
+    --bg: #e9cfcf;
+    --bg2: #e8c1c1;
+    --bg3: #ddbebe;
+    --bg4: #997070;
+    --text: #111118;
+    --text2: #323231;
+    --text3: #a09a90;
+    --opposite: #484b6a;
+    --accent2: #f4a658;
+    --accent: #e49622;
+}
+
+
+/* Theme Toggle Button Style */
+
+
+/*-----------------------------Sidebar------------------------*/
+
+.sidebar {
+    grid-area: sidebar;
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    height: 100%;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+
+.logo {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: fit-content;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background: #1ae9fc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.nav-item.active {
+    background-color: var(--accent);
+}
+
+.nav-section {
+    width: 100%;
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+    margin: 3vh 0px 16px 0px;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav-item {
+    width: 90%;
+    padding: 10px;
+    text-align: center;
+    border-radius: var(--radius);
+    background-color: var(--bg3);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.nav-item:hover {
+    background-color: var(--accent);
+}
+
+.nav-item>span {
+    font-size: 0.95em;
+    font-weight: bold;
+    color: var(--text);
+}
+
+
+/*------------------Browse genre tab-----------------------*/
+
+.genre {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    width: 90%;
+}
+
+.genre_box {
+    padding: 8px 16px;
+    text-align: center;
+    border-radius: 30px;
+    border: 1px solid var(--opposite);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text2);
+}
+
+.genre_box:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0a0a0f;
+    font-weight: 500;
+}
+
+.browse_header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    width: 90%;
+}
+
+.browse_title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+
+/*------------------------ Main layout--------------------------*/
+
+#main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100vh;
+}
+
+
+/*-------------------------Search bar----------------------*/
+
+.searchbar {
+    width: 100%;
+    max-width: 500px;
+    background: var(--bg3);
+    border: 2px solid #1a181836;
+    border-radius: 40px;
+    padding: 10px 16px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.buttons {
+    display: flex;
+}
+
+.theme-btn {
+    color: var(--text2);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#login {
+    padding: 8px 20px;
+    background-color: var(--accent, #0066cc);
+    color: var(--text, #fff);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    font-size: 18px;
+    transition: opacity 0.2s ease;
+    user-select: none;
+}
+
+#login:hover {
+    opacity: 0.85;
+}
+
+#entire {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+#entire {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+
+/*----------------------Home page------------------------------*/
+
+.home_page {
+    overflow-y: auto;
+}
+
+.header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+
+/*----------------New Release Card-----------------------*/
+
+.card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    padding: 36px 28px;
+    background: var(--bg3);
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.card_bg {
+    position: absolute;
+    inset: 0;
+    background: var(--bg3);
+}
+
+.card_tag {
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.card_title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 2.2em;
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+    max-width: 420px;
+}
+
+.card_sub {
+    font-size: 0.95em;
+    color: var(--text2);
+    margin-top: 8px;
+    position: relative;
+}
+
+.card_btn {
+    text-align: center;
+    align-self: center;
+    margin-top: 16px;
+    width: 100%;
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+}
+
+.card_btn:hover {
+    background: var(--accent2);
+}
+
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+
+/*--------------Trending tab------------------*/
+
+.see_all {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.trending_card {
+    background: var(--bg3);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+}
+
+.trending_card:hover {
+    cursor: pointer;
+    background-color: var(--bg4);
+    color: var(--text2);
+}
+
+.trending_card_icon {
+    height: 120px;
+    width: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.trending_card_title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.trending_card_text {
+    font-size: 12px;
+    color: var(--text);
+    text-align: center;
+    overflow: hidden;
+}
+
+
+/*--------------------Browse & Playlist page------------------------*/
+
+.browse_page,
+.playlist_page {
+    overflow-y: auto;
+}
+
+.browse-box,
+.play-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.song_box {
+    background: var(--bg3);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+}
+
+.song_box:hover {
+    cursor: pointer;
+    background-color: var(--bg4);
+}
+
+.song_box_img {
+    height: 120px;
+    width: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.song_box_title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.song_box_artist {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 14px;
+    font-weight: 200;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+
+/*-------------------------- About Page  ----------------------*/
+
+.about_page {
+    overflow-y: auto;
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.about_page h1 {
+    font-size: 2.2em;
+    margin-bottom: 8px;
+}
+
+.info,
+.history,
+.people {
+    background: var(--bg3);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid #ffffff0d;
+}
+
+.info p {
+    color: var(--text2);
+    font-size: 1.05em;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.history,
+.history>sup {
+    color: var(--text2);
+    font-size: 1.02em;
+    line-height: 1.5;
+}
+
+.people h3 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.people {
+    color: var(--text2);
+    font-size: 0.95em;
+}
+
+footer {
+    justify-self: center;
+    padding: 20px 0;
+    color: var(--text3);
+    font-size: 0.85em;
+    bottom: 0%;
+    position: fixed;
+}
+
+
+/*-------------------Media querie----------------------*/
+
+
+/*---------------------Phones--------------------*/
+
+@media (max-width: 760px) {
+    .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr var(--player);
+        grid-template-areas: "sidebar" "main" "nowbar";
+    }
+    .sidebar {
+        height: fit-content;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px 12px;
+        margin-bottom: 14px;
+        overflow-x: auto;
+    }
+    .nav-section {
+        flex-direction: row;
+        overflow-x: auto;
+        margin: 0;
+        gap: 6px;
+        width: auto;
+    }
+    .logo {
+        gap: 5px;
+    }
+    .logo-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 4px;
+    }
+    .logo-text {
+        display: none;
+    }
+    .nav-section>.nav-item {
+        width: auto;
+        padding: 6px 10px;
+        white-space: nowrap;
+    }
+    .nav-section>div {
+        display: none;
+    }
+    main {
+        margin-top: 10px;
+    }
+    .top {
+        padding: 12px 16px;
+        gap: 10px;
+    }
+    .searchbar {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        width: 70%;
+    }
+    .buttons {
+        width: 25%;
+    }
+    #login {
+        font-size: 14px;
+        padding: 6px 14px;
+    }
+    .card {
+        padding: 20px 16px;
+        min-height: 160px;
+    }
+    .card_title {
+        font-size: 1.5em;
+    }
+    .browse-box,
+    .play-box,
+    .cards-row {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+    }
+    .song_box_img,
+    .trending_card_icon {
+        height: 90px;
+        width: 90px;
+    }
+    .about_page {
+        gap: 16px;
+        padding: 8px;
+    }
+    .info,
+    .history,
+    .people {
+        padding: 16px;
+    }
+    .about_page h1 {
+        font-size: 1.8em;
+    }
+}
+
+
+/*----------------Tablets-----------------*/
+
+@media (min-width: 761px) and (max-width: 1024px) {
+    .app {
+        grid-template-columns: 200px 1fr;
+    }
+    .browse-box,
+    .play-box,
+    .cards-row {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+    .buttons {
+        width: 20%;
+    }
+    #login {
+        font-size: 18px;
+    }
+    .searchbar {
+        width: 85%;
+    }
+}
+
+
+/*------------------Laptops------------------------*/
+
+@media (min-width: 1025px) and (max-width: 1536px) {
+    .app {
+        grid-template-columns: 240px 1fr;
+    }
+}
+
+
+/*-------------------Lager Screens----------------*/
+
+@media (min-width: 1537px) {
+    .app {
+        grid-template-columns: 300px 1fr;
+    }
+    body {
+        font-size: 1.15rem;
+        /* Scaled typography for comfortable viewing from a distance */
+    }
+    .searchbar {
+        max-width: 700px;
+        font-size: 16px;
+        padding: 14px 20px;
+    }
+    .browse-box,
+    .play-box {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 24px;
+    }
+    .cards-row {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 24px;
+    }
+    .song_box_img,
+    .trending_card_icon {
+        height: 160px;
+        width: 160px;
+    }
+    .card {
+        min-height: 280px;
+        padding: 48px 40px;
+    }
+    .card_title {
+        font-size: 2.8em;
+    }
+}

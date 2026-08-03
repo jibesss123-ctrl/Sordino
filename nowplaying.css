@@ -1,0 +1,245 @@
+.nowbar {
+    grid-area: nowbar;
+    background: var(--bg2);
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    height: var(--player);
+    position: sticky;
+    border-top: 1px solid var(--accent);
+    border-bottom: 0;
+    bottom: 1px;
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+    z-index: 1000;
+}
+
+
+/*--------------Song info--------------*/
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.now-song {
+    font-weight: 300;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.95em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.now-artist {
+    color: rgb(95, 98, 99);
+    font-size: 0.85em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.album-cover {
+    height: 48px;
+    width: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: none;
+}
+
+
+/*-----------------Playback Controls-----------------------*/
+
+.song-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+}
+
+.song-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.song-button>i {
+    cursor: pointer;
+    margin: 0 0.25em;
+}
+
+.aboutsong {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+#play,
+#next,
+#prev,
+#repeat,
+#like {
+    color: var(--text2);
+}
+
+.song-slider {
+    accent-color: var(--opposite);
+    border: 1px solid var(--bg2);
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+}
+
+#play:hover {
+    color: var(--accent);
+}
+
+#play:active,
+#next:active,
+#prev:active,
+#repeat:active {
+    color: var(--accent2);
+}
+
+.last {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/*------------------Time stamp-----------------*/
+
+.stamp {
+    display: flex;
+    gap: 2px;
+}
+
+.stamp div {
+    color: var(--text2);
+    font-size: 1em;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+
+/*--------------Exit button---------------*/
+
+.hide_bar {
+    font-size: 1.1em;
+    color: var(--text2);
+}
+
+.hide_bar:hover {
+    color: var(--text3);
+    cursor: pointer;
+}
+
+
+/*------------------- Media querie ----------------------*/
+
+
+/*----------------Phones--------------------*/
+
+@media (max-width: 760px) {
+    .nowbar {
+        grid-template-columns: 1.2fr 1.5fr auto;
+        padding: 0 12px;
+        gap: 8px;
+        bottom: 10px;
+    }
+    .album-cover {
+        display: none;
+    }
+    .now-song {
+        font-size: 0.85em;
+    }
+    .now-artist {
+        font-size: 0.75em;
+    }
+    /* Scale down font-awesome icon sizes for mobile layout */
+    .song-button.i>.fa-2xl {
+        font-size: 1.3em;
+    }
+    .song-button>i>.fa-xl {
+        font-size: 1.1em;
+    }
+    .song-button {
+        gap: 4px;
+    }
+    .hide_bar {
+        font-size: 0.6em;
+    }
+    .stamp {
+        display: none;
+    }
+}
+
+
+/*----------------Tablets-----------------*/
+
+@media (min-width: 761px) and (max-width: 1024px) {
+    .nowbar {
+        padding: 0 16px;
+        gap: 12px;
+    }
+    .album-cover {
+        height: 42px;
+        width: 42px;
+    }
+}
+
+
+/*-----------------Laptops-----------------*/
+
+@media (min-width: 1025px) and (max-width: 1536px) {
+    .nowbar {
+        padding: 0 24px;
+    }
+}
+
+
+/*--------------Larger Screens----------------*/
+
+@media (min-width: 1537px) {
+    .nowbar {
+        padding: 0 40px;
+        gap: 24px;
+        height: calc(var(--player) + 2vh);
+    }
+    .album-cover {
+        height: 72px;
+        width: 72px;
+        border-radius: 10px;
+    }
+    .now-song {
+        font-size: 1.2em;
+    }
+    .now-artist {
+        font-size: 1.05em;
+    }
+    .song-button>i {
+        font-size: 1.3em;
+    }
+    .song-button>i>.fa-2xl {
+        font-size: 2.2em;
+    }
+    .song-button>i>.fa-xl {
+        font-size: 1.6em;
+    }
+    .song-button {
+        gap: 16px;
+    }
+    .stamp div {
+        font-size: 1.15em;
+    }
+    .hide_bar {
+        font-size: 1.3em;
+    }
+}

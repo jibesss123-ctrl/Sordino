@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="nowplaying.css">
+    <title>Sordino</title>
+</head>
+
+<body id="body" class="body">
+    <div class="app">
+
+        <!--Sidebar-->
+        <aside class="sidebar" id="sidebar">
+            <!--Logo-->
+            <div class="logo">
+                <div>
+                    <img src="logo.png" alt="Sordino Logo" class="logo-icon">
+                </div>
+                <span class="logo-text">Sordino</span>
+            </div>
+
+            <!--Navigation-->
+            <div class="nav-section">
+                <a class="nav-item active" id="home" onclick="nav('.home_page','home');">
+                    <span>Home</span>
+                </a>
+                <a class="nav-item" id="browse" onclick="nav('.browse_page','browse');">
+                    <span>Browse</span>
+                </a>
+                <a class="nav-item" id="playlist" onclick="nav('.playlist_page','playlist');">
+                    <span>Playlists</span>
+                </a>
+                <a class="nav-item" id="about" onclick="nav('.about_page','about');">
+                    <span>About</span>
+                </a>
+                </a>
+                <div>
+                    <div class="browse_header">
+                        <div class="browse_title">Browse</div>
+                    </div>
+                    <div class="genre">
+                        <div class="genre_box" onclick="filter('songs')">All</div>
+                        <div class="genre_box" onclick="filter('pop')">Pop</div>
+                        <div class="genre_box" onclick="filter('rock')">Rock</div>
+                        <div class="genre_box" onclick="filter('hiphop')">Hip-Hop</div>
+                        <div class="genre_box" onclick="filter('jazz')">Jazz</div>
+                        <div class="genre_box" onclick="filter('randb')">R&B</div>
+                        <div class="genre_box" onclick="filter('indie')">Indie</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main id="main">
+
+
+
+            <!--Topbar-->
+            <div class="top">
+
+                <input type="search" placeholder="Search for songs " class="searchbar ">
+
+                <div class="buttons">
+                    <button id="theme-toggle" class="theme-btn" title="Toggle Theme" onclick="toggle();">
+                        <i class="fa-solid fa-sun fa-xl" id="theme-icon"></i>
+                        </button>
+
+                    <div id="login"><a href="login.html" style="text-decoration: none; ">SignIn</a></div>
+                </div>
+            </div>
+
+
+
+            <!--Home page-->
+            <div class="home_page page active" id="entire">
+                <!--FLash Card-->
+                <div class="card ">
+                    <div class="card_bg"></div>
+                    <div class="card_tag">🎵 New Release</div>
+                    <div class="card_title">Feel Every Note, Every Beat</div>
+                    <div class="card_sub">Millions of songs across every genre. Curated for your mood, moment, and motion.</div>
+                    <button class="card_btn" onclick=" nav('.browse_page','browse') ">Play Now</button>
+
+                </div>
+                <!--Now Trending Section -->
+                <section>
+                    <div class="header">
+                        <div class="title">Trending Now</div>
+                        <a class="see_all" onclick="nav('.browse_page','browse')">SEE ALL →</a>
+                    </div>
+                    <div class="cards-row" id="trending_card">
+                        <div class="trending_card" onclick="play( 'Yellow', 'songs') ">
+                            <img class="trending_card_icon" src="./Songs/cover/Yellow-Coldplay.png ">
+                            <div class="trending_card_title">Yellow</div>
+                            <div class="trending_card_text">Yellow" is a song by the British rock band Coldplay. The band wrote the song for their debut album, Parachutes...</div>
+                        </div>
+                        <div class="trending_card" onclick="play('Sweet Child O\' Mine','songs')">
+                            <img class="trending_card_icon" src="./Songs/cover/Sweet Child O Mine-Guns N Roses.jpg">
+                            <div class="trending_card_title">Sweet Child O' Mine</div>
+                            <div class="trending_card_text">"Sweet Child o' Mine" is a song by American rock band Guns N' Roses, released on their debut studio album, Appetite for Destruction...</div>
+                        </div>
+                        <div class="trending_card" onclick="play('Stairway to Heaven','songs')">
+                            <img class="trending_card_icon" src="./Songs/cover/Stairway to Heaven-Led Zeppelin.jpg">
+                            <div class="trending_card_title">Stairway To Heaven</div>
+                            <div class="trending_card_text">"Stairway to Heaven" is a song by the English rock band Led Zeppelin, released on the band's untitled fourth studio album...</div>
+                        </div>
+                        <div class="trending_card" onclick="play('Beat It','songs')">
+                            <img class="trending_card_icon" src="./Songs/cover/Beat It-MJ.jpg">
+                            <div class="trending_card_title">Beat It</div>
+                            <div class="trending_card_text">"Beat It" is a hard rock and dance-pop track by Michael Jackson, Written to promote nonviolence, it urges listeners to walk away from street conflicts...</div>
+                        </div>
+                        <div class="trending_card" onclick="play('Hotel California','songs')">
+                            <img class="trending_card_icon" src="./Songs/cover/Hotel California-Eagles.jpg">
+                            <div class="trending_card_title">Hotel California</div>
+                            <div class="trending_card_text">"Hotel California" by the Eagles (1976) is a classic rock staple famous for its haunting lyrics and legendary dual-guitar coda</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+
+
+            <!--Browse page-->
+            <div class="browse_page page" id="entire">
+                <h1>Entire Catalog</h1>
+                <div class="browse-box">
+                    <!-- Songs will be injected here automatically by box.js -->
+                    <script>
+                        document.addEventListener("DOMContentLoaded", () => {
+                            browse("songs", ".browse-box");
+                        });
+                    </script>
+                </div>
+            </div>
+
+
+
+            <!----Playlist-->
+            <div class="playlist_page page" id="entire">
+                <section id="pop">
+                    <h1> Pop Music</h1>
+                    <div class="play-box pop">
+                        <script>
+                            document.addEventListener("DOMContentLoaded", () => {
+                                browse("pop", ".pop");
+                            });
+                        </script>
+
+                    </div>
+
+                </section>
+                <section id="rock">
+                    <h1>Rock Music</h1>
+                    <div class="play-box rock">
+                        <script>
+                            document.addEventListener("DOMContentLoaded", () => {
+                                browse("rock", ".rock");
+                            });
+                        </script>
+
+                    </div>
+
+                </section>
+                <section id="hiphop">
+                    <h1>Hip-hop Music</h1>
+                    <div class="play-box hiphop">
+                        <script>
+                            document.addEventListener("DOMContentLoaded", () => {
+                                browse("hiphop", ".hiphop");
+                            });
+                        </script>
+
+                    </div>
+
+                </section>
+                <section id="jazz">
+                    <h1>Jazz Music</h1>
+                    <div class="play-box jazz">
+                        <script>
+                            document.addEventListener("DOMContentLoaded", () => {
+                                browse("jazz", ".jazz");
+                            });
+                        </script>
+
+                    </div>
+
+                </section>
+                <section id="randb">
+                    <h1>R&B Music </h1>
+                    <div class="play-box randb">
+                        <script>
+                            document.addEventListener("DOMContentLoaded", () => {
+                                browse("randb", ".randb");
+                            });
+                        </script>
+
+                    </div>
+                </section>
+                <section id="indie">
+                    <h1>Indie Music</h1>
+                    <div class="play-box indie">
+                        <script>
+                            document.addEventListener("DOMContentLoaded", () => {
+                                browse("indie", ".indie");
+                            });
+                        </script>
+
+                    </div>
+                </section>
+            </div>
+
+
+
+            <!--about page-->
+            <div class="about_page page" id="entire">
+                <div class="about">
+                    <div class="info">
+                        <h1>About</h1>
+                        <p>Crystal-clear audio streaming with adaptive quality to match your connection. Fully responsive design your music follows you from desktop to phone. Handpicked collections matched to your mood, activity, and moment in time. Browse
+                            a vast catalog across all genres from underground indie to global chart-toppers.
+                        </p>
+                    </div>
+                    <div class="history">
+                        The concept of Sordino derived from the Italian musical term for a mute, traditionally used to soften or dampen the tone of an instrument was born out of a quiet frustration with the modern digital music landscape. In an era dominated by hyper-commercialized
+                        streaming platforms cluttered with flashing video ads, algorithmic fatigue, and sensory overload, audiophiles envisioned something radically different: a sanctuary for pure, unadulterated listening.</div>
+                    <div class="people">
+                        <h3>Behind sordino</h3>
+                        Developer and deigner - Jibesh Ghimire
+                    </div>
+                </div>
+
+                <footer>Built with HTML, CSS & JavaScript · Sordino &copy; 2025</footer>
+            </div>
+
+
+
+        </main>
+
+
+        <!--Now Playing Bar-->
+        <div class="nowbar" id="nowbar">
+            <div class="aboutsong">
+                <img src="./Songs/Nothing.png" class="album-cover" id="image">
+                <div class="song-info">
+                    <div class="now-song" id="song"></div>
+                    <div class="now-artist" id="artist"></div>
+                </div>
+            </div>
+
+
+            <div class="song-control">
+
+
+                <div class="song-button">
+                    <i id="like" class="fa-solid fa-heart"></i>
+                    <i id="prev" class="fa-solid fa-backward-step fa-xl"></i>
+                    <i id="play" class="fa-solid fa-play fa-2xl"></i>
+                    <i id="next" class="fa-solid fa-forward-step fa-xl"></i>
+                    <i id="repeat" class="fa-sharp fa-solid fa-repeat"></i>
+                </div>
+
+                <input type="range" class="song-slider" id="slider">
+
+
+            </div>
+            <div class="last">
+
+
+                <div class="stamp">
+                    <div id="current"></div>
+                    <div>-</div>
+                    <div id="max"></div>
+                </div>
+
+                <span id="hide" class="hide_bar">Exit</span>
+
+
+            </div>
+        </div>
+    </div>
+    <script type="module" src="play.js"></script>
+    <script type="module" src="box.js"></script>
+    <script src="navigation.js"></script>
+    <script src="song.js"></script>
+</body>
+
+</html>
